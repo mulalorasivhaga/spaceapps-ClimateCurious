@@ -6,8 +6,8 @@ import axios from 'axios'
  */
 
 // Base API configuration using environment variables
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
-const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT) || 10000
+const API_BASE_URL = import.meta.env.VITE_API_URL
+const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT)
 
 // Create axios instance with default configuration
 const apiClient = axios.create({
