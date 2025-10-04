@@ -1,0 +1,14 @@
+[tool.pyright]
+pythonVersion = "3.13"
+pythonPlatform = "Windows"
+venvPath = "."
+venv = "venv"
+include = ["app"]
+exclude = ["**/__pycache__", "**/.git", "venv"]
+typeCheckingMode = "basic"
+reportMissingImports = "warning"
+reportMissingTypeStubs = false
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
