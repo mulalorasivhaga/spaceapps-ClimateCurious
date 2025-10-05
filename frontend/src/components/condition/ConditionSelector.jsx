@@ -13,35 +13,35 @@ export function ConditionSelector({ selectedCondition, onConditionSelect }) {
     {
       id: 'very_hot',
       name: 'Very Hot',
-      description: 'Temperature above 32°C (90°F)',
+      description: 'The probability of very hot weather',
       icon: '☀️',
       color: 'red'
     },
     {
       id: 'very_cold',
       name: 'Very Cold',
-      description: 'Temperature below 0°C (32°F)',
+      description: 'The probability of very cold weather',
       icon: '❄️',
       color: 'blue'
     },
     {
       id: 'very_windy',
       name: 'Very Windy',
-      description: 'Wind speeds above 20 mph',
+      description: 'The probability of very windy weather',
       icon: '💨',
       color: 'blue'
     },
     {
       id: 'very_wet',
       name: 'Very Wet',
-      description: 'Precipitation above 0.5 inches',
+      description: 'The probability of very wet weather',
       icon: '🌧️',
       color: 'blue'
     },
     {
       id: 'very_uncomfortable',
       name: 'Very Uncomfortable',
-      description: 'High heat index or humidity',
+      description: 'The probability of high heat or humidity',
       icon: '⚠️',
       color: 'orange'
     }

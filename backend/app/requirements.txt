@@ -21,6 +21,9 @@ python-dateutil==2.9.0
 # JSON Handling
 pydantic==2.10.3
 
+# Weather Data API
+meteomatics
+
 # Development Dependencies
 pytest==8.3.4
 pytest-asyncio==0.24.0

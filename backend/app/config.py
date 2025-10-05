@@ -32,12 +32,16 @@ class Settings:
     ALLOW_METHODS: List[str] = os.getenv("ALLOW_METHODS", "*").split(",")
     ALLOW_HEADERS: List[str] = os.getenv("ALLOW_HEADERS", "*").split(",")
     
-    # API Configuration
+    # Meteomatics API Configuration
+    METEOMATICS_USERNAME: str = os.getenv("METEOMATICS_USERNAME", "")
+    METEOMATICS_PASSWORD: str = os.getenv("METEOMATICS_PASSWORD", "")
+    
+    # Legacy API Configuration (kept for backward compatibility)
     API_KEY: str = os.getenv("API_KEY", "")
     BASE_URL: str = os.getenv("BASE_URL", "")
     
     # Data Configuration
-    DATA_SOURCE: str = os.getenv("DATA_SOURCE", "Earth Observation Data")
+    DATA_SOURCE: str = os.getenv("DATA_SOURCE", "Meteomatics Weather API")
     DEFAULT_TIMEOUT: int = int(os.getenv("DEFAULT_TIMEOUT", "10"))
     
     # Weather Condition Thresholds

@@ -227,6 +227,11 @@ export function InteractiveMap({ coordinates, onLocationSelect }) {
   return (
     <div className="interactive-map">
       <div className="map-container">
+        {/* Map label */}
+        <div className="map-label">
+          <h3>Location Selector</h3>
+        </div>
+        
         <div className="map-instructions">
           <span className="map-pin">📍</span>
           <p>Click on the map or use the locate button to select a location</p>
@@ -250,7 +255,7 @@ export function InteractiveMap({ coordinates, onLocationSelect }) {
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
-          style={{ height: '400px', width: '100%', borderRadius: '12px' }}
+          style={{ height: '100%', width: '100%', borderRadius: '12px' }}
           className="leaflet-map"
         >
           {/* OpenStreetMap tiles */}

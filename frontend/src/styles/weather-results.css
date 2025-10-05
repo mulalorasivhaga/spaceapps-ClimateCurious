@@ -1,0 +1,304 @@
+/* Weather Results Styles */
+
+.weather-results {
+  margin-top: 60px;
+  padding: 40px;
+  background: #2c3e50;
+  border-radius: 16px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Consistent spacing between all sections */
+}
+
+.weather-results > div {
+  margin-bottom: 0; /* Remove individual margins since we use gap */
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.results-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.results-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Weather Summary Styles */
+.weather-summary {
+  margin-bottom: 50px;
+}
+
+.summary-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.summary-left h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #ecf0f1;
+  line-height: 1.4;
+}
+
+
+
+.date-display {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #3498db;
+  line-height: 1.2;
+}
+
+.temperature-summary,
+.precipitation-chance {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #bdc3c7;
+  line-height: 1.5;
+}
+
+.summary-right {
+  text-align: center;
+}
+
+.sun-icon {
+  font-size: 4rem;
+  margin-bottom: 24px;
+}
+
+.typical-conditions {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #bdc3c7;
+}
+
+.typical-conditions div {
+  margin-bottom: 12px;
+}
+
+/* Weather Prediction Summary Styles */
+.weather-prediction-summary {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.summary-left {
+  flex: 1;
+}
+
+.summary-left h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #ecf0f1;
+  line-height: 1.4;
+}
+
+.location-highlight {
+  color: #f1c40f;
+  font-weight: 700;
+  padding: 4px 12px;
+  margin-left: 8px;
+  background: rgba(241, 196, 15, 0.15);
+  border-radius: 6px;
+}
+
+.date-display {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #3498db;
+  line-height: 1.2;
+}
+
+.coordinates-display {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  display: inline-block;
+}
+
+/* Enhanced Confidence Indicator */
+.summary-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.confidence-indicator {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border-radius: 16px;
+  padding: 28px 32px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  min-width: 220px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.confidence-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.confidence-badge {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.confidence-badge.high {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(52, 211, 153, 0.25));
+  border: 2px solid rgba(16, 185, 129, 0.6);
+  color: #10b981;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+}
+
+.confidence-badge.medium {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(251, 191, 36, 0.25));
+  border: 2px solid rgba(245, 158, 11, 0.6);
+  color: #f59e0b;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+}
+
+.confidence-badge.low {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(248, 113, 113, 0.25));
+  border: 2px solid rgba(239, 68, 68, 0.6);
+  color: #ef4444;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.25);
+}
+
+.confidence-details {
+  font-size: 0.95rem;
+  color: #cbd5e0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Distribution Card Styles for Weekly Distribution */
+.distribution-content {
+  padding: 24px 0;
+}
+
+/* Distribution Summary Styles */
+.distribution-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(131, 139, 100, 0.2);
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+.summary-item.above {
+  border-left-color: #e74c3c;
+}
+
+.summary-item.typical {
+  border-left-color: #f39c12;
+}
+
+.summary-item.below {
+  border-left-color: #3498db;
+}
+
+.summary-label {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-value {
+  font-size: 0.9rem;
+  color: #ecf0f1;
+  font-weight: 600;
+}
+
+/* Distribution Details Styles */
+.distribution-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(51, 65, 85, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  background: rgba(51, 65, 85, 0.4);
+}
+
+.detail-text {
+  font-size: 0.85rem;
+  color: #bdc3c7;
+  line-height: 1.4;
+}
+
+.no-data {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 40px 20px;
+  font-size: 0.95rem;
+}

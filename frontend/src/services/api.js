@@ -5,9 +5,9 @@ import axios from 'axios'
  * Handles all HTTP requests to the backend API
  */
 
-// Base API configuration using environment variables
-const API_BASE_URL = import.meta.env.VITE_API_URL
-const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT)
+// Base API configuration using environment variables with fallbacks
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT) || 30000
 
 // Create axios instance with default configuration
 const apiClient = axios.create({
@@ -123,6 +123,46 @@ export const weatherAPI = {
       return response.data
     } catch (error) {
       console.error('Error fetching available conditions:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Predict weather for a specific location and date using machine learning model
+   * @param {Object} params - Query parameters
+   * @param {number} params.lat - Latitude
+   * @param {number} params.lon - Longitude
+   * @param {string} params.date - Target date in YYYY-MM-DD format
+   * @param {number} params.yearsBack - Number of years of historical data to use for training
+   * @returns {Promise} API response
+   */
+  predictWeather: async (params) => {
+    try {
+      const response = await apiClient.get('/api/weather/predict', {
+        params: {
+          lat: params.lat,
+          lon: params.lon,
+          date: params.date,
+          years_back: params.yearsBack || 5
+        }
+      })
+      return response.data
+    } catch (error) {
+      console.error('Error predicting weather:', error)
+      throw error
+    }
+  },
+
+  /**
+   * Get status information about the weather prediction model
+   * @returns {Promise} API response
+   */
+  getPredictionModelStatus: async () => {
+    try {
+      const response = await apiClient.get('/api/weather/prediction/status')
+      return response.data
+    } catch (error) {
+      console.error('Error fetching prediction model status:', error)
       throw error
     }
   }

@@ -18,9 +18,9 @@ export function DateSelector({ year, month, day, onYearChange, onMonthChange, on
     'July', 'August', 'September', 'October', 'November', 'December'
   ]
   
-  // Generate years from current year to 10 years in the future
+  // Generate years from current year to 5 years in the future
   const currentYear = new Date().getFullYear()
-  const years = Array.from({ length: 11 }, (_, i) => currentYear + i)
+  const years = Array.from({ length: 6 }, (_, i) => currentYear + i)
   
   // Get days in selected month/year (handles leap years)
   const getDaysInMonth = (selectedMonth, selectedYear) => {

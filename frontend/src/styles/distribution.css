@@ -1,0 +1,258 @@
+/* Weekly Distribution Styles */
+
+.weekly-distribution {
+  margin-bottom: 50px;
+}
+
+.distribution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.distribution-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.distribution-card:hover {
+  background: rgba(30, 41, 59, 0.95);
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.distribution-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #007bff, #00d4ff, #007bff);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.card-header {
+  margin-bottom: 20px;
+}
+
+.distribution-card h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #ecf0f1;
+  line-height: 1.3;
+}
+
+.card-subtitle {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Interactive chart container */
+.distribution-chart {
+  margin-bottom: 20px;
+}
+
+.distribution-chart .chart-container {
+  height: 200px;
+  position: relative;
+}
+
+/* Summary statistics */
+.distribution-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(131, 139, 100, 0.2);
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+.summary-item.above {
+  border-left-color: #e74c3c;
+}
+
+.summary-item.typical {
+  border-left-color: #b08609;
+}
+
+.summary-item.below {
+  border-left-color: #3498db;
+}
+
+.summary-label {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 0.9rem;
+  color: #ecf0f1;
+  font-weight: 600;
+}
+
+/* Additional details */
+.distribution-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(51, 65, 85, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  background: rgba(51, 65, 85, 0.4);
+}
+
+.detail-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.detail-text {
+  font-size: 0.85rem;
+  color: #bdc3c7;
+  line-height: 1.4;
+}
+
+.distribution-visualization {
+  height: 320px;
+  display: flex;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.distribution-bar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.bar-segment {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px 12px 12px 12px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  min-height: 90px;
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+}
+
+.distribution-card.temperature .bar-segment.above {
+  background: #e74c3c;
+}
+
+.distribution-card.temperature .bar-segment.typical {
+  background: #f39c12;
+}
+
+.distribution-card.temperature .bar-segment.below {
+  background: #f1c40f;
+}
+
+.distribution-card.precipitation .bar-segment.above {
+  background: #3498db;
+}
+
+.distribution-card.precipitation .bar-segment.typical {
+  background: #85c1e9;
+}
+
+.distribution-card.wind .bar-segment.above {
+  background: #8e44ad;
+}
+
+.distribution-card.wind .bar-segment.typical {
+  background: #bb8fce;
+}
+
+.distribution-card.wind .bar-segment.below {
+  background: #d2b4de;
+}
+
+.distribution-card.humidity .bar-segment.above {
+  background: #27ae60;
+}
+
+.distribution-card.humidity .bar-segment.typical {
+  background: #82e0aa;
+}
+
+.distribution-card.humidity .bar-segment.below {
+  background: #a9dfbf;
+}
+
+.segment-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+  line-height: 1.3;
+  overflow: hidden;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.segment-values {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+/* Optional: keep last segment from having extra space */
+.bar-segment:last-child {
+  margin-bottom: 0;
+}

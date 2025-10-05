@@ -5,7 +5,7 @@ import React from 'react'
  * Displays the main title, description, and call-to-action elements
  * 
  * Features:
- * - NASA data attribution badge
+ * - Meteomatics data attribution badge
  * - Main title and description
  * - Call-to-action buttons
  * - Key metrics display
@@ -14,10 +14,10 @@ export function HeroSection() {
   return (
     <section className="hero-section">
       <div className="container">
-        {/* NASA attribution badge */}
-        <div className="nasa-badge">
+        {/* Meteomatics attribution badge */}
+        <div className="meteomatics-badge">
           <span className="cloud-icon">☁️</span>
-          <span>Powered by NASA Earth Observation Data</span>
+          <span>Powered by Meteomatics Weather Data</span>
         </div>
         
         {/* Main title */}
@@ -25,15 +25,10 @@ export function HeroSection() {
         
         {/* Description */}
         <p className="hero-description">
-          Historical weather probability based on 30+ years of NASA data. 
+          Historical weather probability based on comprehensive Meteomatics data. 
           Make informed decisions for your outdoor activities.
         </p>
         
-        {/* Call-to-action buttons */}
-        <div className="hero-buttons">
-          <button className="btn-primary">Check Your Location</button>
-          <button className="btn-secondary">Learn More</button>
-        </div>
         
         {/* Key metrics */}
         <div className="hero-metrics">
@@ -46,8 +41,8 @@ export function HeroSection() {
             <div className="metric-label">Coverage</div>
           </div>
           <div className="metric-item">
-            <div className="metric-value">NASA</div>
-            <div className="metric-label">POWER API</div>
+            <div className="metric-value">Meteomatics</div>
+            <div className="metric-label">Weather API</div>
           </div>
         </div>
       </div>

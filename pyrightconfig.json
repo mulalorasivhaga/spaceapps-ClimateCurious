@@ -4,7 +4,9 @@
     "venvPath": "./backend",
     "venv": "venv",
     "include": [
-        "backend/app"
+        "backend/app",
+        "backend/tests",
+        "backend"
     ],
     "exclude": [
         "**/node_modules",
@@ -14,5 +16,23 @@
     "typeCheckingMode": "basic",
     "reportMissingImports": "warning",
     "reportMissingTypeStubs": false,
-    "pythonPath": "./backend/venv/Scripts/python.exe"
+    "extraPaths": [
+        "./backend/venv/Lib/site-packages",
+        "./backend/app",
+        "./backend"
+    ],
+    "executionEnvironments": [
+        {
+            "root": "./backend",
+            "extraPaths": [
+                "./backend/app"
+            ]
+        },
+        {
+            "root": "./backend/tests",
+            "extraPaths": [
+                "../app"
+            ]
+        }
+    ]
 }

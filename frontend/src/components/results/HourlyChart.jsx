@@ -38,11 +38,20 @@ ChartJS.register(
 export function HourlyChart({ hourly }) {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
 
+  // Provide fallback hourly data if undefined
+  const safeHourly = hourly || {
+    morning: { temperature: 0, precipitationChance: 0 },
+    afternoon: { temperature: 0, precipitationChance: 0 },
+    evening: { temperature: 0, precipitationChance: 0 },
+    night: { temperature: 0, precipitationChance: 0 },
+    dataPoints: []
+  }
+
   const timeSegments = [
-    { name: 'Morning', data: hourly.morning },
-    { name: 'Afternoon', data: hourly.afternoon },
-    { name: 'Evening', data: hourly.evening },
-    { name: 'Night', data: hourly.night }
+    { name: 'Morning', data: safeHourly.morning },
+    { name: 'Afternoon', data: safeHourly.afternoon },
+    { name: 'Evening', data: safeHourly.evening },
+    { name: 'Night', data: safeHourly.night }
   ]
 
   // Handle window resize for responsive charts
@@ -58,7 +67,7 @@ export function HourlyChart({ hourly }) {
   // Prepare chart data
   const chartData = useMemo(() => {
     // Sort data points by hour for proper chronological order
-    const sortedDataPoints = [...hourly.dataPoints].sort((a, b) => {
+    const sortedDataPoints = [...safeHourly.dataPoints].sort((a, b) => {
       // Handle hour 0 (midnight) sorting
       const hourA = a.hour === 0 ? 24 : a.hour
       const hourB = b.hour === 0 ? 24 : b.hour
@@ -75,7 +84,7 @@ export function HourlyChart({ hourly }) {
       temperatures: sortedDataPoints.map(point => point.temperature),
       precipitation: sortedDataPoints.map(point => point.precipitation || 0)
     }
-  }, [hourly.dataPoints])
+  }, [safeHourly.dataPoints])
 
   // Temperature chart configuration
   const temperatureChartOptions = {
